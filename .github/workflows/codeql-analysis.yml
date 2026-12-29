@@ -1,0 +1,19 @@
+name: codeql-analysis
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  merge_group:
+  schedule:
+    - cron: '27 5 * * 1'
+
+permissions: {}
+
+jobs:
+  analyze:
+    uses: repobuddy/.github/.github/workflows/codeql-analysis.yml@v2
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
