@@ -2,14 +2,16 @@ export interface Store {
 	devel: boolean
 	startAudio?: any
 	completeAudio?: any
-	doesLastRunPass: boolean
+	lastPassingTestCount: number | null
 	reset(): void
 }
 
 export const store: Store = {
 	devel: false,
-	doesLastRunPass: false,
+	lastPassingTestCount: null,
 	reset() {
-		;(store.completeAudio = undefined), (store.doesLastRunPass = false), (store.startAudio = undefined)
+		store.completeAudio = undefined
+		store.lastPassingTestCount = null
+		store.startAudio = undefined
 	}
 }

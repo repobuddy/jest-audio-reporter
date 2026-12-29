@@ -67,7 +67,7 @@ Please refer to [`rc`](https://www.npmjs.com/package/rc) for more information.
 
 When `jest` is running in watch mode, the following special behavior applies:
 
-- `onSuitePass` will play only on first run and when the test suite recoveres from failure.
+- `onSuitePass` plays on the first successful run, after a failure, or when the total number of tests changes between successful runs.
 
 ## For Windows
 

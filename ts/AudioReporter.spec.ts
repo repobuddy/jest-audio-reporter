@@ -144,6 +144,19 @@ describe('watch mode', () => {
 		subject.onRunComplete({}, ar({ numTotalTestSuites: 1, numFailedTestSuites: 0 }))
 		o.end()
 	})
+	test.each(['watch', 'watchAll'])('play onSuitePass again when the test count changes in %s', (mode) => {
+		const subject = new AudioReporter(gc({ [mode]: true }), {})
+		subject.options = runtimeOptions({ onSuitePass: ['pass.mp3'] })
+		store.reset()
+
+		const play = jest.fn()
+		subject.player = { play }
+		const playCounts = [2, 3, 3, 1, 1].map((numTotalTests) => {
+			subject.onRunComplete({}, ar({ numTotalTestSuites: 1, numFailedTestSuites: 0, numTotalTests }))
+			return play.mock.calls.length
+		})
+		expect(playCounts).toEqual([1, 2, 2, 3, 3])
+	})
 	test('play onSuitePass again on pass after failure', () => {
 		const subject = new AudioReporter(gc({ watch: true }), {})
 		subject.options = runtimeOptions({

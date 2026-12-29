@@ -63,12 +63,12 @@ export class AudioReporter {
 		if (results.wasInterrupted) return
 
 		if (results.numFailedTestSuites === 0) {
-			if (isWatch(this.globalConfig) && store.doesLastRunPass) return
-			store.doesLastRunPass = true
+			if (isWatch(this.globalConfig) && store.lastPassingTestCount === results.numTotalTests) return
+			store.lastPassingTestCount = results.numTotalTests
 			return this.playComplete(pickOne(this.options.onSuitePass))
 		}
 
-		store.doesLastRunPass = false
+		store.lastPassingTestCount = null
 		return this.playComplete(pickOne(this.options.onSuiteFailure))
 	}
 	private playComplete(file: string | undefined) {
